@@ -386,7 +386,7 @@ try {
 						},
 						{
 							label: 'Tutorials',
-							autogenerate: { directory: '${webDirName}/tutorials' },
+							items: [{ autogenerate: { directory: '${webDirName}/tutorials' } }],
 						},
 					],
 					collapsed: latest_dir_name != '${webDirName}',
@@ -395,6 +395,14 @@ try {
   const redirectEntriesSnippet = `\t\t"/${webDirName}": "/${webDirName}/tutorials/quickstart",\n\t\t'/${webDirName}/tutorials': '/${webDirName}/tutorials/quickstart',`;
 
   if (overwrite) {
+    const versionFilePath = path.join(root, 'src', 'version.mjs');
+    const versionRegex = /(export\s+)?const latest_version = ['"].*?['"];/;
+    let versionContent = fs.readFileSync(versionFilePath, { encoding: 'utf8' });
+    if (!versionRegex.test(versionContent)) {
+      console.error(`Error: Could not find latest_version declaration in src/version.mjs`);
+      process.exit(1);
+    }
+
     const astroConfigPath = path.join(root, 'astro.config.mjs');
     let configContent = fs.readFileSync(astroConfigPath, { encoding: 'utf8' });
     const marker = '// DO NOT DELETE: INSERT NEW VERSIONS HERE';
@@ -404,8 +412,8 @@ try {
       process.exit(1);
     }
 
-    configContent = configContent.replace(
-      /(export )?const latest_version = '.*?';/,
+    versionContent = versionContent.replace(
+      versionRegex,
       `export const latest_version = '${icu4xVersion}';`
     );
 
@@ -421,12 +429,14 @@ try {
       );
     }
 
+    fs.writeFileSync(versionFilePath, versionContent, { encoding: 'utf8' });
     fs.writeFileSync(astroConfigPath, configContent, { encoding: 'utf8' });
-    console.log("Updated astro.config.mjs with new version configuration and redirects.");
+    console.log("Updated src/version.mjs and astro.config.mjs with new version configuration and redirects.");
     console.log();
   } else {
     console.log(versionConfigSnippet);
     console.log("Task: Add the above JSON to astro.config.mjs if it doesn't exist yet");
+    console.log("Task: Update latest_version in src/version.mjs if this is the new latest release");
     console.log();
     console.log(redirectEntriesSnippet);
     console.log("Task: Add the above redirects to astro.config.mjs if they don't exist yet");

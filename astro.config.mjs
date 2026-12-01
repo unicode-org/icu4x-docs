@@ -1,19 +1,16 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
-import starlightUtils from '@lorenzo_lewis/starlight-utils';
 import starlightLinksValidator from 'starlight-links-validator'
-
-
-// !! UPDATE LATEST VERSION HERE !!
-export const latest_version = '2.4';
-
-export const latest_dir_name = latest_version.replace('.', '_');
+import { latest_dir_name } from './src/version.mjs';
 
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://icu4x.unicode.org',
 	base: '',
 	redirects: {
+		"/latest": "/" + latest_dir_name + "/tutorials/quickstart",
+		"/latest/tutorials": "/" + latest_dir_name + "/tutorials/quickstart",
+		"/latest/tutorials/quickstart": "/" + latest_dir_name + "/tutorials/quickstart",
 		"/1_5": "/1_5/tutorials/quickstart",
 		'/1_5/tutorials': '/1_5/tutorials/quickstart',
 		"/2_0": "/2_0/tutorials/quickstart",
@@ -53,16 +50,12 @@ export default defineConfig({
 				{ icon: 'github', label: 'GitHub', href: 'https://github.com/unicode-org/icu4x' }
 			],
 			plugins: [
-				starlightUtils({
-					navLinks: {
-						leading: { useSidebarLabelled: 'leadingNavLinks' },
-					},
-				}),
 				starlightLinksValidator()
 			],
 			components: {
 				Footer: './src/components/UnicodeFooter.astro',
 				Hero: './src/components/Hero.astro',
+				SiteTitle: './src/components/SiteTitle.astro',
 			},
 			logo: {
 				alt: 'Unicode',
@@ -70,13 +63,6 @@ export default defineConfig({
 			},
 			credits: false,
 			sidebar: [
-				{
-					label: 'leadingNavLinks',
-					items: [
-						{ label: 'Quickstart', link: '/' + latest_dir_name + '/tutorials/quickstart' },
-						{ label: 'Interactive Demo', link: '/' + latest_dir_name + '/demo' },
-					]
-				},
 				{
 					label: 'Start Here',
 					items: [
@@ -130,7 +116,7 @@ export default defineConfig({
 						},
 						{
 							label: 'Tutorials',
-							autogenerate: { directory: '2_4/tutorials' },
+							items: [{ autogenerate: { directory: '2_4/tutorials' } }],
 						},
 					],
 					collapsed: latest_dir_name != '2_4',
@@ -180,7 +166,7 @@ export default defineConfig({
 						},
 						{
 							label: 'Tutorials',
-							autogenerate: { directory: '2_3/tutorials' },
+							items: [{ autogenerate: { directory: '2_3/tutorials' } }],
 						},
 					],
 					collapsed: latest_dir_name != '2_3',
@@ -231,7 +217,7 @@ export default defineConfig({
 					},
 					{
 						label: 'Tutorials',
-						autogenerate: { directory: '2_2/tutorials' },
+						items: [{ autogenerate: { directory: '2_2/tutorials' } }],
 					},
 					],
 					collapsed: latest_dir_name != '2_2',
@@ -281,7 +267,7 @@ export default defineConfig({
 						},
 						{
 							label: 'Tutorials',
-							autogenerate: { directory: '2_1/tutorials' },
+							items: [{ autogenerate: { directory: '2_1/tutorials' } }],
 						},
 					],
 					collapsed: latest_dir_name != '2_1',
@@ -331,7 +317,7 @@ export default defineConfig({
 						},
 						{
 							label: 'Tutorials',
-							autogenerate: { directory: '2_0/tutorials' },
+							items: [{ autogenerate: { directory: '2_0/tutorials' } }],
 						},
 					],
 					collapsed: latest_dir_name != '2_0',
@@ -371,7 +357,7 @@ export default defineConfig({
 						},
 						{
 							label: 'Tutorials',
-							autogenerate: { directory: '1_5/tutorials' },
+							items: [{ autogenerate: { directory: '1_5/tutorials' } }],
 						},
 					],
 					collapsed: latest_dir_name != '1_5',

@@ -14,8 +14,8 @@ Inside of your Astro + Starlight project, you'll see the following folders and f
 ├── src/
 │   ├── assets/
 │   ├── content/
-│   │   ├── docs/
-│   │   └── config.ts
+│   │   └── docs/
+│   ├── content.config.ts
 │   └── env.d.ts
 ├── astro.config.mjs
 ├── package.json
@@ -32,30 +32,25 @@ Static assets, like favicons, can be placed in the `public/` directory.
 
 ### Installing integration plugins for ICU4X customizations
 
-The following commands must be run to install additional plugins, etc. that are needed for ICU4X customizations to the Starlight theme:
+The following customizations and plugins are used in the Starlight theme:
 
-1. Install [Starlight Utils](https://starlight-utils.pages.dev/) to enable a top page bar for persistent quick [navigation links](https://starlight-utils.pages.dev/utilities/nav-links/):
+1. Top page bar persistent quick navigation links (`Quickstart`, `Interactive Demo`) are implemented via the Starlight `SiteTitle` component override in `src/components/SiteTitle.astro` (previously `@lorenzo_lewis/starlight-utils`, which has been deprecated).
+1. Install [Starlight Links Validator](https://starlight-links-validator.vercel.app/) to enable automatic checking of internal links:
     ```
-    npm i @lorenzo_lewis/starlight-utils
-    ```
-1. Install [Starlight Links Validator](https://starlight-links-validator.vercel.app/) to enable automatic checking of internal links
-    ```
-    npm i starlight-links-validator@0.14.0
+    npm i starlight-links-validator
     ```
 
     Thereafter, production builds (ex: via `npm run build`) will automatically check the validity of internal links.
-
-    Note: using version 0.14.0 gives you a report of which links are broken when running the production build. But later versions like 0.14.2 and 0.14.3 may not.
 
     Note: You may want/need to run `npm audit fix` to fix dependency problems in the npm installation.
 
     Note: if you configure the plugin to allow relative URLs, its behavior will then change to *ignore* the validation of relative links.
     In this way, it appears that the plugin is opinionated on not fully supporting relative links.
 
-### Install MDX and plugins for AstroJS
+### MDX and plugins for AstroJS
 
 To get the AstroJS [component Steps](https://starlight.astro.build/components/steps/) that does nice formatting of step-by-step instructions,
-installation the AstroJS integration for either of its Markdown-extension formats,
+one of Astro's Markdown-extension formats,
 [MDX](https://docs.astro.build/en/guides/integrations-guide/mdx/) or [Markdoc](https://docs.astro.build/en/guides/integrations-guide/markdoc/),
 is required.
 
@@ -63,24 +58,7 @@ Since MDX looks most like Markdown, we will use that.
 
 Both file formats require renaming the file extension from `.md` -- ex: to either `.mdoc` or `.mdx`.
 
-#### Install MDX
-
-To install MDX:
-
-```
-npm install @astrojs/mdx@<appropriate-version>
-```
-
-Judging by the [different versions listed for `@astrojs/mdx` listed on npm](https://www.npmjs.com/package/@astrojs/mdx/v/4.1.0?activeTab=versions),
-and by inspecting the `package.json` for each version,
-the version 3.x series of `@astrojs/mdx` is compatible with versions of Astro in the 4.x range,
-whereas the version 4.x series of `@astrojsx/mdx` is compatible only with Astro 5.x and up.
-
-So if you have Astro 4.15.3, then after finding an appropriate corresopnding version, the command would look like:
-
-```
-npm install @astrojs/mdx@3.1.9
-```
+Note: `@astrojs/mdx` is bundled with `@astrojs/starlight`, so no separate `@astrojs/mdx` installation is needed.
 
 ## 🧞 Commands
 

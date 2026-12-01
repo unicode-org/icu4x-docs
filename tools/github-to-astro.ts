@@ -396,12 +396,12 @@ try {
 
   if (overwrite) {
     const versionFilePath = path.join(root, 'src', 'version.mjs');
+    const versionRegex = /(export\s+)?const latest_version = ['"].*?['"];/;
     let versionContent = fs.readFileSync(versionFilePath, { encoding: 'utf8' });
-    versionContent = versionContent.replace(
-      /(export )?const latest_version = '.*?';/,
-      `export const latest_version = '${icu4xVersion}';`
-    );
-    fs.writeFileSync(versionFilePath, versionContent, { encoding: 'utf8' });
+    if (!versionRegex.test(versionContent)) {
+      console.error(`Error: Could not find latest_version declaration in src/version.mjs`);
+      process.exit(1);
+    }
 
     const astroConfigPath = path.join(root, 'astro.config.mjs');
     let configContent = fs.readFileSync(astroConfigPath, { encoding: 'utf8' });
@@ -411,6 +411,11 @@ try {
       console.error(`Error: Could not find marker "${marker}" in astro.config.mjs`);
       process.exit(1);
     }
+
+    versionContent = versionContent.replace(
+      versionRegex,
+      `export const latest_version = '${icu4xVersion}';`
+    );
 
     const replacement = `${marker}\n\t\t\t\t${versionConfigSnippet.trim()}`;
     configContent = configContent.replace(marker, replacement);
@@ -424,6 +429,7 @@ try {
       );
     }
 
+    fs.writeFileSync(versionFilePath, versionContent, { encoding: 'utf8' });
     fs.writeFileSync(astroConfigPath, configContent, { encoding: 'utf8' });
     console.log("Updated src/version.mjs and astro.config.mjs with new version configuration and redirects.");
     console.log();

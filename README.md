@@ -30,11 +30,35 @@ Static assets, like favicons, can be placed in the `public/` directory.
 
 ## ICU4X Docs Additional Setup
 
-### Plugins and Customizations
+### Installing integration plugins for ICU4X customizations
 
-- Top-bar navigation links (`Quickstart`, `Interactive Demo`) are implemented via the Starlight `SiteTitle` component override in `src/components/SiteTitle.astro`.
-- [Starlight Links Validator](https://starlight-links-validator.vercel.app/) (`starlight-links-validator`) automatically validates internal links during production builds (`npm run build`).
-- MDX support (for Starlight components like `<CardGrid>` and `<Steps>`) is bundled with `@astrojs/starlight`.
+The following customizations and plugins are used in the Starlight theme:
+
+1. Top page bar persistent quick navigation links (`Quickstart`, `Interactive Demo`) are implemented via the Starlight `SiteTitle` component override in `src/components/SiteTitle.astro` (previously `@lorenzo_lewis/starlight-utils`, which has been deprecated).
+1. Install [Starlight Links Validator](https://starlight-links-validator.vercel.app/) to enable automatic checking of internal links:
+    ```
+    npm i starlight-links-validator
+    ```
+
+    Thereafter, production builds (ex: via `npm run build`) will automatically check the validity of internal links.
+
+    Note: You may want/need to run `npm audit fix` to fix dependency problems in the npm installation.
+
+    Note: if you configure the plugin to allow relative URLs, its behavior will then change to *ignore* the validation of relative links.
+    In this way, it appears that the plugin is opinionated on not fully supporting relative links.
+
+### MDX and plugins for AstroJS
+
+To get the AstroJS [component Steps](https://starlight.astro.build/components/steps/) that does nice formatting of step-by-step instructions,
+one of Astro's Markdown-extension formats,
+[MDX](https://docs.astro.build/en/guides/integrations-guide/mdx/) or [Markdoc](https://docs.astro.build/en/guides/integrations-guide/markdoc/),
+is required.
+
+Since MDX looks most like Markdown, we will use that.
+
+Both file formats require renaming the file extension from `.md` -- ex: to either `.mdoc` or `.mdx`.
+
+Note: `@astrojs/mdx` is bundled with `@astrojs/starlight`, so no separate `@astrojs/mdx` installation is needed.
 
 ## 🧞 Commands
 

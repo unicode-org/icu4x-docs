@@ -14,6 +14,9 @@ export default defineConfig({
 	site: 'https://icu4x.unicode.org',
 	base: '',
 	redirects: {
+		"/latest": "/" + latest_dir_name + "/tutorials/quickstart",
+		"/latest/tutorials": "/" + latest_dir_name + "/tutorials/quickstart",
+		"/latest/tutorials/quickstart": "/" + latest_dir_name + "/tutorials/quickstart",
 		"/1_5": "/1_5/tutorials/quickstart",
 		'/1_5/tutorials': '/1_5/tutorials/quickstart',
 		"/2_0": "/2_0/tutorials/quickstart",

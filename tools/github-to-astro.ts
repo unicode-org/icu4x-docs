@@ -386,7 +386,7 @@ try {
 						},
 						{
 							label: 'Tutorials',
-							autogenerate: { directory: '${webDirName}/tutorials' },
+							items: [{ autogenerate: { directory: '${webDirName}/tutorials' } }],
 						},
 					],
 					collapsed: latest_dir_name != '${webDirName}',
@@ -404,7 +404,9 @@ try {
       process.exit(1);
     }
 
-    configContent = configContent.replace(
+    const versionFilePath = path.join(root, 'src', 'version.mjs');
+    let versionContent = fs.readFileSync(versionFilePath, { encoding: 'utf8' });
+    versionContent = versionContent.replace(
       /(export )?const latest_version = '.*?';/,
       `export const latest_version = '${icu4xVersion}';`
     );
@@ -421,8 +423,9 @@ try {
       );
     }
 
+    fs.writeFileSync(versionFilePath, versionContent, { encoding: 'utf8' });
     fs.writeFileSync(astroConfigPath, configContent, { encoding: 'utf8' });
-    console.log("Updated astro.config.mjs with new version configuration and redirects.");
+    console.log("Updated src/version.mjs and astro.config.mjs with new version configuration and redirects.");
     console.log();
   } else {
     console.log(versionConfigSnippet);

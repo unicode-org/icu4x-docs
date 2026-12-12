@@ -50,9 +50,7 @@ export default defineConfig({
 				{ icon: 'github', label: 'GitHub', href: 'https://github.com/unicode-org/icu4x' }
 			],
 			plugins: [
-				starlightLinksValidator({
-					exclude: ['./latest/tutorials/quickstart'],
-				})
+				starlightLinksValidator()
 			],
 			components: {
 				Footer: './src/components/UnicodeFooter.astro',
